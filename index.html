@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sai Petluru | Digital product and operations leader</title>
-  <meta name="description" content="Sai Petluru builds connected-vehicle products and the teams that run them, from field testing and engine controls to platforms in production.">
+  <title>Sai Petluru | Connected vehicle products</title>
+  <meta name="description" content="Sai Petluru turns complex vehicle technology into connected products, from field testing and engine controls to platforms in production and what comes next.">
   <link rel="canonical" href="https://saiconnects.com">
-  <meta name="theme-color" content="#0B1118">
+  <meta name="theme-color" content="#F4F8F7">
+  <meta name="color-scheme" content="light dark">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sai Petluru | Digital product and operations leader">
-  <meta property="og:description" content="Sai Petluru builds connected-vehicle products and the teams that run them, from field testing and engine controls to platforms in production.">
+  <meta property="og:title" content="Sai Petluru | Connected vehicle products">
+  <meta property="og:description" content="Sai Petluru turns complex vehicle technology into connected products, from field testing and engine controls to platforms in production and what comes next.">
   <meta property="og:url" content="https://saiconnects.com">
   <meta property="og:image" content="https://saiconnects.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sai Petluru | Digital product and operations leader">
-  <meta name="twitter:description" content="Sai Petluru builds connected-vehicle products and the teams that run them, from field testing and engine controls to platforms in production.">
+  <meta name="twitter:title" content="Sai Petluru | Connected vehicle products">
+  <meta name="twitter:description" content="Sai Petluru turns complex vehicle technology into connected products, from field testing and engine controls to platforms in production and what comes next.">
   <meta name="twitter:image" content="https://saiconnects.com/og-image.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -31,6 +32,13 @@
       var doc = document.documentElement;
       doc.classList.remove("no-js");
       doc.classList.add("js");
+      var theme = "light";
+      try {
+        var stored = localStorage.getItem("saiconnects-theme");
+        if (stored === "dark" || stored === "light") theme = stored;
+      } catch (e) {}
+      doc.setAttribute("data-theme", theme);
+      doc.style.colorScheme = theme;
       var cesDeadline = Date.parse("2027-01-08T23:59:59-08:00");
       if (Date.now() > cesDeadline) {
         doc.classList.add("ces-ended");
@@ -51,6 +59,12 @@
         <a class="nav-secondary" href="#whats-next">What's next</a>
         <a class="nav-secondary" href="#path">Path</a>
         <a class="nav-contact" href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+          <span class="theme-toggle-text">Dark</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -77,12 +91,13 @@
           <p class="ces-note" id="ces-note">At CES in Las Vegas, January 6 to 8. Come say hello.</p>
 
           <h1 class="hero-heading" id="hero-heading">
-            <span class="hero-line" style="--line-delay: 0ms">I build connected products</span>
-            <span class="hero-line" style="--line-delay: 110ms">and the teams that</span>
-            <span class="hero-line" style="--line-delay: 220ms">keep them working.</span>
+            <span class="hero-line" style="--line-delay: 0ms">I turn complex</span>
+            <span class="hero-line" style="--line-delay: 110ms">vehicle technology</span>
+            <span class="hero-line" style="--line-delay: 220ms">into products that</span>
+            <span class="hero-line" style="--line-delay: 330ms">keep working.</span>
           </h1>
 
-          <p class="hero-body">I'm Sai Petluru, a digital product and operations leader. I started out troubleshooting vehicles in the field and calibrating engines. Today I work on a connected-vehicle platform, from roadmap to production.</p>
+          <p class="hero-body">I'm Sai Petluru, a digital product and operations leader. I started out troubleshooting vehicles in the field and calibrating engines. Today I work on a connected-vehicle platform, from roadmap to production, and I spend a lot of time on what those products should become next.</p>
 
           <picture class="hero-portrait">
             <source srcset="sai-petluru.webp" type="image/webp">
@@ -95,6 +110,21 @@
             <a class="btn btn-primary" href="https://www.linkedin.com/in/saipetluru/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
             <a class="btn btn-secondary" href="sai-petluru.vcf" download="sai-petluru.vcf">Save my contact</a>
           </div>
+
+          <ul class="hero-proof" aria-label="What I work on">
+            <li>
+              <span class="hero-proof-kicker">Vehicle systems</span>
+              <span>Field testing, engine calibration, and diagnostics.</span>
+            </li>
+            <li>
+              <span class="hero-proof-kicker">Products in production</span>
+              <span>Connected platforms, releases, and operations after launch.</span>
+            </li>
+            <li>
+              <span class="hero-proof-kicker">What comes next</span>
+              <span>Central computers, vehicle diagnostics, and practical AI.</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

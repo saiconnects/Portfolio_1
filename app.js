@@ -6,6 +6,43 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* -------------------------------------------------------------------------
+     0. Theme toggle. Default is light; preference is stored locally.
+     ------------------------------------------------------------------------- */
+  var themeToggle = document.getElementById("theme-toggle");
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    var next = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.style.colorScheme = next;
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", next === "dark" ? "#070B0C" : "#F4F8F7");
+    }
+    if (themeToggle) {
+      var isDark = next === "dark";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      var label = themeToggle.querySelector(".theme-toggle-text");
+      if (label) label.textContent = isDark ? "Light" : "Dark";
+    }
+    try {
+      localStorage.setItem("saiconnects-theme", next);
+    } catch (e) {}
+  }
+
+  applyTheme(currentTheme());
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark");
+    });
+  }
+
+  /* -------------------------------------------------------------------------
      1. CES Notice Deadline Check (end of Jan 8, 2027 Las Vegas time / PST)
      ------------------------------------------------------------------------- */
   var cesNote = document.getElementById("ces-note");
@@ -61,23 +98,6 @@
   runHeroPulse();
 
   /* -------------------------------------------------------------------------
-     3. Header Tone Adaptation for Light Sunrise Section
-     ------------------------------------------------------------------------- */
-  var header = document.querySelector(".site-header");
-  var nextSection = document.getElementById("whats-next");
-
-  function updateHeaderTone() {
-    if (!header || !nextSection) return;
-    var rect = nextSection.getBoundingClientRect();
-    var headerMid = header.offsetHeight * 0.65;
-    if (rect.top <= headerMid && rect.bottom >= headerMid) {
-      header.classList.add("is-light");
-    } else {
-      header.classList.remove("is-light");
-    }
-  }
-
-  /* -------------------------------------------------------------------------
      4. Scroll Reveal (staggered 70ms, play once, zero blank sections on fast scroll)
      ------------------------------------------------------------------------- */
   var revealItems = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
@@ -128,7 +148,7 @@
 
   function sweepPassedReveals() {
     if (prefersReducedMotion) return;
-    var triggerY = window.innerHeight * 1.12;
+    var triggerY = window.innerHeight * 1.18;
     for (var i = 0; i < revealItems.length; i++) {
       var el = revealItems[i];
       if (!el.classList.contains("is-visible")) {
@@ -139,6 +159,10 @@
       }
     }
   }
+
+  window.addEventListener("hashchange", function () {
+    window.setTimeout(sweepPassedReveals, 40);
+  });
 
   /* -------------------------------------------------------------------------
      5. Follow One Update — Interactive Signal Path (Desktop Tabs + Mobile Accordion)
@@ -544,7 +568,6 @@
   var scrollTicking = false;
 
   function onScrollFrame() {
-    updateHeaderTone();
     sweepPassedReveals();
     updateCareerLine();
     scrollTicking = false;
