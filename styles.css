@@ -252,12 +252,13 @@ button { font: inherit; color: inherit; }
 
 html[data-theme="light"] .theme-toggle-sun,
 html[data-theme="dark"] .theme-toggle-moon {
-  background: rgba(15, 78, 82, 0.08);
-  color: var(--text);
+  background: rgba(15, 110, 114, 0.2);
+  color: var(--accent-strong);
 }
 
 html[data-theme="dark"] .theme-toggle-moon {
-  background: rgba(168, 206, 204, 0.12);
+  background: rgba(94, 196, 192, 0.28);
+  color: var(--accent-strong);
 }
 
 .section,
@@ -561,25 +562,84 @@ html.js .fleet-truck.is-lit { color: var(--accent); }
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(-45deg);
+  transition: transform 180ms ease;
 }
 
 .disclosure[open] summary::before { transform: rotate(45deg); }
+
+.background-disclosure .detail-content {
+  margin-top: 0.15rem;
+  padding: 0.95rem 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--badge-bg);
+}
 
 .career-list,
 .credentials-list {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.55rem;
 }
 
-.career-list { margin-bottom: 0.9rem; }
+.career-list {
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
 
 .career-list li,
 .credentials-list li {
+  position: relative;
+  padding-left: 1.15rem;
   font-size: 1rem;
   line-height: 1.45;
   color: var(--text-muted);
+}
+
+.career-list li::before,
+.credentials-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .background-disclosure[open] .detail-content {
+    animation: disclosure-open 240ms ease;
+  }
+
+  .background-disclosure.is-closing .detail-content {
+    animation: disclosure-close 180ms ease forwards;
+  }
+}
+
+@keyframes disclosure-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes disclosure-close {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .ai-kicker {
@@ -855,8 +915,11 @@ html.no-js .opinion h3 {
   html { scroll-behavior: auto; }
   .number-reveal,
   .badge,
-  .hero-signal-ring {
+  .hero-signal-ring,
+  .background-disclosure .detail-content,
+  .disclosure summary::before {
     animation: none;
+    transition: none;
   }
   .number-reveal {
     clip-path: none;

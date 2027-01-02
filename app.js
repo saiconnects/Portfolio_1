@@ -35,6 +35,23 @@
     });
   }
 
+  var backgroundDisclosure = document.getElementById("path");
+  if (backgroundDisclosure) {
+    var backgroundSummary = backgroundDisclosure.querySelector("summary");
+    if (backgroundSummary) {
+      backgroundSummary.addEventListener("click", function (event) {
+        if (reduceMotion || !backgroundDisclosure.open) return;
+        event.preventDefault();
+        if (backgroundDisclosure.classList.contains("is-closing")) return;
+        backgroundDisclosure.classList.add("is-closing");
+        window.setTimeout(function () {
+          backgroundDisclosure.open = false;
+          backgroundDisclosure.classList.remove("is-closing");
+        }, 180);
+      });
+    }
+  }
+
   var hashTargets = {
     "follow-one-update": "work",
     path: "path",
