@@ -89,31 +89,32 @@
     heroHeading.addEventListener("mouseenter", playSignal);
   }
 
-  var thousands = document.querySelector(".number-thousands");
-  var countEl = document.getElementById("number-count");
+  var numberReveals = Array.prototype.slice.call(document.querySelectorAll(".number-reveal"));
   var numbersSection = document.querySelector(".numbers-section");
   var numbersPlayed = false;
+
+  function finishReveal(el) {
+    if (!el) return;
+    el.classList.remove("is-revealing");
+    el.classList.add("is-revealed");
+  }
 
   function playNumbers() {
     if (numbersPlayed || !numbersSection) return;
     numbersPlayed = true;
-    if (reduceMotion) {
-      if (thousands) thousands.classList.add("is-revealed");
-      if (countEl) countEl.textContent = "100";
-      return;
-    }
-    if (thousands) thousands.classList.add("is-revealing");
-    if (!countEl) return;
-    var start = null;
-    function tick(ts) {
-      if (start === null) start = ts;
-      var t = Math.min(1, (ts - start) / 900);
-      countEl.textContent = String(Math.round(100 * t));
-      if (t < 1) requestAnimationFrame(tick);
-      else countEl.textContent = "100";
-    }
-    countEl.textContent = "0";
-    requestAnimationFrame(tick);
+    numberReveals.forEach(function (el) {
+      if (reduceMotion) {
+        finishReveal(el);
+        return;
+      }
+      el.classList.add("is-revealing");
+      el.addEventListener("animationend", function onRevealEnd(event) {
+        if (event.target !== el) return;
+        el.removeEventListener("animationend", onRevealEnd);
+        finishReveal(el);
+      });
+      window.setTimeout(function () { finishReveal(el); }, 1000);
+    });
   }
 
   var fleet = document.getElementById("fleet-trucks");
