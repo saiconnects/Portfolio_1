@@ -214,7 +214,6 @@ button { font: inherit; color: inherit; }
 .theme-toggle {
   display: inline-flex;
   align-items: stretch;
-  width: 88px;
   height: 44px;
   min-width: 88px;
   min-height: 44px;
@@ -224,14 +223,13 @@ button { font: inherit; color: inherit; }
   border-radius: var(--radius);
   background: transparent;
   cursor: pointer;
-  overflow: hidden;
 }
 
 .theme-toggle-side {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 50%;
+  width: 44px;
   min-width: 44px;
   min-height: 44px;
   color: var(--text-muted);
@@ -477,7 +475,7 @@ html[data-theme="dark"] .theme-toggle-moon {
 
 .numbers-note {
   grid-column: 1 / -1;
-  max-width: 42rem;
+  width: 100%;
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--text);
@@ -761,8 +759,9 @@ html.no-js .opinion h3 {
   font-size: clamp(1.85rem, 4.4vw, 3.4rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
-  max-width: 22em;
+  max-width: 16em;
   overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .contact-section {
